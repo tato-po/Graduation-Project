@@ -11,8 +11,6 @@ import (
 	"github.com/libp2p/go-libp2p"
 	pubsub "github.com/libp2p/go-libp2p-pubsub"
 	"github.com/libp2p/go-libp2p/core/network"
-	"github.com/libp2p/go-libp2p/core/peer"
-	"github.com/pion/mdns/v2"
 )
 
 func main() {
@@ -31,12 +29,14 @@ func main() {
 
 	fmt.Println("Listen addresses:", host.Addrs())
 
-	initMDNS(host,*directory)
+	initMDNS(host, *directory)
 
 	ctx := context.Background()
 	ps, err := pubsub.NewGossipSub(ctx, host)
 
-	JoinDir(ps,*directory)
+	JoinDir(ps, *directory)
+
+	
 
 	// wait for a SIGINT or SIGTERM signal
 	ch := make(chan os.Signal, 1)
